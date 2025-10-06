@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spin Win Ultra</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #4b6cb7, #182848);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    h1 {
+      margin-bottom: 10px;
+      font-size: 2em;
+      text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+    .wheel {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 10px solid #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+    .wheel div {
+      width: 50%;
+      height: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: 0% 0%;
+      background: #ff9800;
+      text-align: center;
+      line-height: 140px;
+      color: #fff;
+      font-weight: bold;
+    }
+    .pointer {
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-bottom: 30px solid #ffeb3b;
+      margin-top: -20px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      border: none;
+      background: #ffeb3b;
+      color: #000;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 1.3em;
+      text-align: center;
+    }
+    .channel {
+      margin-top: 10px;
+      font-size: 1em;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎯 Spin Win Ultra 🎯</h1>
+  <div class="pointer"></div>
+  <div class="wheel" id="wheel"></div>
+  <button id="spin">SPIN NOW</button>
+  <div class="result" id="result"></div>
+  <div class="channel">Join Demo Channel 👉 <a href="https://t.me/+nxUu-w3yNPs1OWY1" target="_blank" style="color:#ffeb3b;">Telegram</a></div>  <script>
+    const wheel = document.getElementById('wheel');
+    const result = document.getElementById('result');
+    const spinBtn = document.getElementById('spin');
+
+    const rewards = ['₹30', '₹50', '₹70', '₹100', '₹200', '₹500'];
+
+    function createWheel() {
+      for (let i = 0; i < rewards.length; i++) {
+        const slice = document.createElement('div');
+        slice.textContent = rewards[i];
+        slice.style.transform = `rotate(${i * 60}deg) skewY(-30deg)`;
+        slice.style.background = i % 2 === 0 ? '#ff5722' : '#4caf50';
+        wheel.appendChild(slice);
+      }
+    }
+
+    createWheel();
+
+    spinBtn.addEventListener('click', () => {
+      const deg = Math.floor(5000 + Math.random() * 5000);
+      wheel.style.transition = 'all 5s ease-out';
+      wheel.style.transform = `rotate(${deg}deg)`;
+      spinBtn.disabled = true;
+      result.textContent = 'Spinning...';
+
+      setTimeout(() => {
+        wheel.style.transition = 'none';
+        const actualDeg = deg % 360;
+        const index = Math.floor(((360 - actualDeg) % 360) / 60);
+        result.textContent = `🎉 You Won ${rewards[index]}! 🎉`;
+        spinBtn.disabled = false;
+      }, 5200);
+    });
+  </script></body>
+  </html>
